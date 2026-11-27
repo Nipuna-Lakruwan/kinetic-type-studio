@@ -1,0 +1,20 @@
+# File: .gitignore
+# Author: Nipuna Lakruwan
+# Date: 2026-11-28
+# Action: Added (new file; previously none)
+# Description: Standard Node, Vite, TypeScript, editor, and macOS ignore patterns.
+
+node_modules
+dist
+dist-ssr
+*.local
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+coverage
