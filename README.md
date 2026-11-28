@@ -1,100 +1,99 @@
 <!--
-
-[![Live Demo](https://img.shields.io/badge/Live_Demo-Launch_App-10b981?style=for-the-badge&logo=githubpages&logoColor=white)](https://nipuna-lakruwan.github.io/kinetic-type-studio/)
-
-**Live Demo:** https://nipuna-lakruwan.github.io/kinetic-type-studio/
   File: README.md
   Author: Nipuna Lakruwan
-  Date: 2026-11-28
-  Action: Added (new file; previously none)
-  Description: Complete project documentation for Kinetic Type Studio covering its 6 kinetic
-               engines, Web Audio reactivity, Swiss editorial palettes, 4K PNG / Vector SVG /
-               WebM video export pipeline, architecture, local development, and testing.
+  Date: 2026-11-28 (Modified: 2026-11-29)
+  Action: Modified
+  Previous: Feature-list README ("museum-grade ... instrument") with the live demo link only inside
+            this comment, so GitHub did not show it.
+  Change (2026-11-29 by Nipuna Lakruwan): Rewrote the README in the style of my other portfolio
+            projects, with a visible live link, a promo reel preview (docs/promo-preview.gif linking
+            to docs/promo-reel.mp4), how it works with links to the code, what the tests and CI cover,
+            and an honest limits section.
 -->
 
 # Kinetic Type Studio
 
-**A museum-grade Swiss editorial kinetic typography instrument built for the browser.** Design 60fps generative motion posters, react live to audio, and export 4K PNGs, Vector SVGs, or looping WebM videos with zero backend dependencies.
+**Animated typography posters in the browser, exported as PNG, SVG or a looping video.**
 
-![Kinetic Type Studio Hero](./docs/screenshots/hero.png)
+Live: **https://nipuna-lakruwan.github.io/kinetic-type-studio/**
 
-## Highlights
+<p align="center">
+  <a href="docs/promo-reel.mp4"><img src="docs/promo-preview.gif" width="270" alt="Promo reel preview: kinetic type posters animating"></a><br>
+  <sub>8-second preview. <a href="docs/promo-reel.mp4">Watch the full reel (MP4, 20 s)</a></sub>
+</p>
 
-- **6 Real-Time Kinetic Poster Engines** running on a high-DPI 60fps Canvas 2D loop:
-  1. **Wave Stack**: Stacked multi-line rhythmic sine displacement, horizontal shear, and alternating weight oscillation (`300` to `900`).
-  2. **Cylinder 3D**: True 3D perspective rotating typographic drum with painter's algorithm z-sorting, foreshortened scaling, and wireframe back-face depth shading.
-  3. **Liquid Ribbon**: Undulating cubic Bezier ribbons with continuous marquee crawl and per-glyph tangent rotation.
-  4. **Swiss Grid**: Modular International Typographic Style architectural grid with staggered wave scale pulses, coordinate indices, and accent inversions.
-  5. **Radial Orbit**: Concentric counter-rotating typographic rings with tangential polar placement and a focal center medallion stamp.
-  6. **Kinetic Glitch**: RGB chromatic channel split paired with quantized horizontal scanline kinetic slices and deterministic burst noise.
-- **Tactile Swiss Studio Controls**: Full-width scrubbable fill-bar sliders with tabular `JetBrains Mono` readouts and one-click reset buttons for Weight, Tracking, Line Height, Scale, Speed, Amplitude, Wave Frequency, and Perspective Tilt.
-- **5 Curated Google Font Families**: `Inter`, `Instrument Serif` (with italic mode), `Syne`, `Space Grotesk`, and `JetBrains Mono`.
-- **8 Editorial Color Palettes + Custom Pickers**: Swiss Noir, Acid Lime, Bauhaus Red, Electric Klein, Warm Cream, Cyber Violet, Blueprint, and Thermal, plus custom Background, Ink, and Accent color pickers.
-- **Audio-Reactive Mode**: Real-time Web Audio API FFT modulation of amplitude and scale via live **Microphone** input, drag-and-drop **MP3/WAV** files, or a zero-permission built-in **Synthetic Beat Pulse** mode with live Bass/Mid/Peak VU meters.
-- **Editorial Poster Ratios**: `1:1 Square`, `4:5 Portrait`, `9:16 Story / Reel`, and `16:9 Banner`.
-- **Curated Preset Gallery**: 8 instant 1-click showcase presets in both an interactive preset strip and a live-rendered modal gallery.
-- **Complete Export & Sharing Suite**:
-  - Interactive Play/Pause (`Space`) and `0.00s` to `8.00s` timeline scrubber
-  - **4K PNG** export (`1x`, `2x`, `3x`, `4x` up to 4320px)
-  - **Vector SVG** snapshot export for all 6 engines
-  - **Looping WebM Video** recording (`3s`, `5s`, `8s`) via `canvas.captureStream(60)` + `MediaRecorder`
-  - **Snapshot History** drawer persisted in `localStorage`
-  - **Shareable `#preset=...` URL Links** with automatic hash hydration
+Type a headline, pick one of six motion engines, and tune it with sliders. The poster animates at
+the display's frame rate on a high-DPI canvas. It can also react to music or your microphone.
 
-![Curated Preset Gallery](./docs/screenshots/presets.png)
+![Studio with the Wave Stack engine](docs/screenshots/hero.png)
 
-## Tech Stack
+## What it does
 
-- **React 18** + **TypeScript (strict)**
-- **Vite 6** (configured with `base: './'` for seamless GitHub Pages subpath deployment)
-- **Tailwind CSS v4** (`@tailwindcss/vite`)
-- **Canvas 2D**, **Web Audio API**, and **MediaRecorder API**
-- **Vitest 3** unit test suite
-- **GitHub Actions** automated test, build, and GitHub Pages deployment (`.github/workflows/deploy.yml`)
+- **Six motion engines**, each drawn on Canvas 2D:
+  1. **Wave Stack:** repeated lines displaced by a sine wave, with shear and a font weight that
+     moves between 300 and 900.
+  2. **Cylinder 3D:** letters wrapped around a rotating drum, sorted back to front (painter's
+     algorithm) with the back face shaded.
+  3. **Liquid Ribbon:** text running along moving cubic Bezier curves, each glyph turned to the
+     curve's tangent.
+  4. **Swiss Grid:** a modular grid with a diagonal pulse of scale and colour.
+  5. **Radial Orbit:** rings of text rotating in opposite directions.
+  6. **Kinetic Glitch:** RGB channel split and sliced scanlines from seeded noise, so a glitch
+     repeats the same way each loop.
+- **Controls:** weight, tracking, line height, scale, speed, amplitude, wave frequency and tilt;
+  5 Google Fonts; 8 palettes plus custom colours; 4 poster ratios (1:1, 4:5, 9:16, 16:9).
+- **Audio reactive:** a Web Audio analyser drives amplitude and scale from the microphone, an
+  MP3/WAV file, or a built-in synthetic beat that needs no permission.
+- **Exports:** PNG at 1x to 4x (up to 4320 px), an SVG of the current frame, and a looping WebM of
+  3, 5 or 8 seconds. Snapshots are saved locally and any setup can be shared as a `#preset=` link.
 
-## Project Architecture
+![Preset gallery](docs/screenshots/presets.png)
 
-```text
-kinetic-type-studio/
-  .github/workflows/deploy.yml   # CI/CD test, build, and GitHub Pages deploy
-  src/
-    types/studio.ts              # Domain types, 6 engines, 5 fonts, 8 palettes, 8 presets
-    engine/
-      math.ts                    # Pure geometry: dimensions, wave, 3D cylinder, Bezier, polar, audio
-      renderer.ts                # High-DPI 60fps Canvas 2D renderer for all 6 kinetic engines
-      svgExporter.ts             # Standalone Vector SVG snapshot generator
-      videoRecorder.ts           # Offscreen Canvas captureStream + MediaRecorder WebM exporter
-      audioEngine.ts             # Web Audio API analyzer (mic, MP3/WAV, synthetic beat pulse)
-      presetCodec.ts             # URL-safe Base64 #preset=... encoder/decoder with validation
-      engine.test.ts             # Vitest unit tests covering math, codec, dimensions, and SVG
-    components/
-      StudioView.tsx             # Floating Swiss studio layout, stage, transport, and inspector
-      TactileSlider.tsx          # Scrubbable fill-bar slider with tick marks and reset
-      AudioControlPanel.tsx      # Audio-reactive selector, drag/drop uploader, and 3-band VU meter
-      PresetGalleryModal.tsx     # Live-animated 8-preset showcase modal
-      HistoryDrawer.tsx          # LocalStorage snapshot archive drawer
-```
+## How it works
 
-## Getting Started
+| Part | Code |
+|---|---|
+| Geometry: poster sizes, wave displacement, cylinder projection, Bezier sampling, polar placement | [`math.ts`](src/engine/math.ts) |
+| The render loop and the six engines | [`renderer.ts`](src/engine/renderer.ts) |
+| SVG export of the current frame | [`svgExporter.ts`](src/engine/svgExporter.ts) |
+| Video: an offscreen canvas recorded with `captureStream` and `MediaRecorder` | [`videoRecorder.ts`](src/engine/videoRecorder.ts) |
+| Audio analysis (mic, file, synthetic beat) into bass, mid and peak levels | [`audioEngine.ts`](src/engine/audioEngine.ts) |
+| `#preset=` links: base64url JSON with validation on decode | [`presetCodec.ts`](src/engine/presetCodec.ts) |
+
+Stack: React 18, TypeScript (strict), Vite 6, Tailwind CSS v4.
+
+## Tests and CI
+
+14 Vitest tests in [`engine.test.ts`](src/engine/engine.test.ts) cover poster dimensions, headline
+normalisation, Wave Stack displacement and weight steps, a full `#preset=` round trip, and that
+the SVG export is valid for all six engines. The GitHub Actions workflow runs ESLint, the tests
+and the type-checked build on every push to `main`, then deploys to GitHub Pages.
 
 ```bash
-# Install dependencies
 npm install
-
-# Launch local development server
-npm run dev
-
-# Run unit tests
-npm test
-
-# Type-check and build production bundle
-npm run build
+npm run dev     # local dev server
+npm run lint    # ESLint
+npm test        # Vitest
+npm run build   # type-check and build to dist/
 ```
 
-## Deploying to GitHub Pages
+## Limits and known issues
 
-This repository includes `.github/workflows/deploy.yml` and sets `base: './'` in `vite.config.ts`. Push to `main` and enable **GitHub Pages (GitHub Actions source)** in your repository settings to deploy automatically.
+- **Video export is WebM.** It relies on `MediaRecorder`. Chrome and Firefox record WebM; Safari's
+  support for WebM recording is limited, so the video button may not work there.
+- **SVG export is one frame.** It is a still of the current moment, not an animated SVG.
+- **Fonts come from Google Fonts.** Offline, the browser falls back to system fonts.
+- **Microphone mode needs permission** and only works over HTTPS or on localhost.
+
+## Project layout
+
+```text
+src/engine/      geometry, renderer, SVG and video export, audio, preset codec
+src/components/  studio layout, sliders, audio panel, preset gallery, history drawer
+src/types/       engines, fonts, palettes and presets
+docs/            screenshots, promo reel and preview
+```
 
 ## License
 
-MIT License. Copyright (c) 2026 Nipuna Lakruwan. See [LICENSE](./LICENSE).
+MIT. See [LICENSE](LICENSE).
